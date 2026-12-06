@@ -1,8 +1,3 @@
-alias show='~/.dotfiles/zsh/scripts/show.sh'
-alias bh='~/.dotfiles/zsh/scripts/bhelp.sh'
-alias listen='~/.dotfiles/zsh/scripts/listen.sh'
-alias gruvbox='~/.dotfiles/zsh/scripts/gruvbox.sh'
-
 alias grep='grep --color=auto'
 alias ls='ls --color=auto'
 alias lss='ls -lAhGS --color=always'
@@ -30,4 +25,4 @@ alias lndot='~/.dotfiles/lndot.sh'
 alias findfont="fc-list ':' file | grep -i"
 alias alsamixer='alsamixer -BMV capture'
 
-alias pls='eval "sudo $(fc -nl -1)"'
+alias pls='sudo $(fc -nl -1)'
