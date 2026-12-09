@@ -36,6 +36,8 @@ return {
       map('ga', fzf.lsp_code_actions)
       map('gf', fzf.lsp_document_symbols)
       map('gF', fzf.lsp_workspace_symbols)
+
+      fzf.register_ui_select()
     end,
   },
 }

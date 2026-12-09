@@ -1,7 +1,3 @@
-local function jdt_start_or_attach()
-  require'jdtls'.start_or_attach(require'my.jdtls-config')
-end
-
 return {
   {
     'williamboman/mason.nvim',
@@ -44,21 +40,6 @@ return {
           end
         end)
       end },
-    },
-  },
-  {
-    'mfussenegger/nvim-jdtls',
-    ft = { 'java', 'kotlin', 'gradle' },
-    dependencies = { 'nvim-dap' },
-    config = function ()
-      vim.api.nvim_create_autocmd({'BufRead'}, {
-        pattern = { '*.java' },
-        callback = jdt_start_or_attach,
-      })
-      jdt_start_or_attach()
-    end,
-    keys = {
-      { ',;', jdt_start_or_attach },
     },
   },
 }

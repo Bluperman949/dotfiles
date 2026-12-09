@@ -1,6 +1,9 @@
-hi link @lsp.type.extensionMethodName @method
-hi link @lsp.type.controlKeyword @lsp.type.keyword
-hi link @lsp.type.punctuation @punctuation
+hi link @lsp.type.fieldName @field
+hi link @lsp.typemod.fieldName.static @variable
+
 hi link @lsp.type.interface @interface
-hi link csOpSymbols @operator
 hi link @lsp.type.delegateName @interface
+
+" omnisharp is smoking crack 90% of the time
+hi link @lsp.type.keyword.cs @lsp
+hi link @lsp.type.operator.cs @lsp

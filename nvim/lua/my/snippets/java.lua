@@ -1,6 +1,6 @@
 local ls = require'my.snippets._defs'
 local h = require'my.snippets._helpers'
-local s, i, t, f = ls.s, ls.i, ls.t, ls.f
+local s, i, t, f, rep = ls.s, ls.i, ls.t, ls.f, ls.rep
 
 return {
   -- pure text shortcuts
@@ -14,12 +14,24 @@ return {
 
   -- loops
   s('fori', {
-    t('for (int i = 0; i < '), i(1), t('; i++) '), i(0)
+    t('for (int i = 0; i < '),
+    i(1),
+    t('; i++) '),
+    i(0)
   }),
   s('for', {
-    t('for (int '), i(1, 'i'), t(' = '), i(2, '0'), t('; '),
-    f(h.copy, {1}), t(' < '), i(3, 'arr.length'), t('; '),
-    f(h.copy, {1}), i(4, '++'), t(') '), i(0)
+    t('for (int '),
+    i(1, 'i'),
+    t(' = '),
+    i(2, '0'),
+    t('; '),
+    rep(1), t(' < '),
+    i(3, 'arr.length'),
+    t('; '),
+    rep(1),
+    i(4, '++'),
+    t(') '),
+    i(0)
   }),
 
   -- boilerplate

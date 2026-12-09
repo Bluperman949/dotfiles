@@ -21,7 +21,7 @@ nno zq <cmd>q<cr>
 nno <bslash>r <cmd>restart<cr>
 
 " toggle text display options with 'z'
-nno z<space> <cmd>set list!\|set list?<cr>
+nno zp <cmd>set list!\|set list?<cr>
 nno zw <cmd>set wrap!\|set wrap?<cr>
 
 " nohlsearch easily
@@ -63,9 +63,15 @@ nno <A-.> <C-w>>
 nno <A--> <C-w>-
 nno <A-=> <C-w>+
 
-" press 'q' to exit help pages without accidentally closing my main window
-autocmd BufWinEnter *.txt exec
-  \ "if &l:buftype ==# 'help' | nno <buffer> q <cmd>q<cr> | endif"
+" press 'q' to exit help pages / qflist without accidentally closing my main window
+augroup MyQuit
+  au!
+  au FileType help,qf nno <buffer> q <cmd>q<cr>
+augroup END
+
+" quickly close qflist
+nno cq <cmd>cclose<cr>
+nno co <cmd>copen<cr>
 
 " I don't use select mode - replace with vim-surround
 map s ys
